@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nett'Clean G.S — Votre expert en nettoyage à Lièvin. Particuliers et professionnels. Prestations de qualité avec matériel professionnel. Devis gratuit." />
+  <title>Nett'Clean G.S — Expert en nettoyage à Lièvin</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts : Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ink: {
+              900: '#0B1220',
+              700: '#1E293B',
+              500: '#475569',
+              400: '#64748B',
+            },
+            brand: {
+              50:  '#F0FDF4',
+              100: '#DCFCE7',
+              200: '#BBF7D0',
+              500: '#2D7A3A',
+              600: '#206030',
+              700: '#164D26',
+              900: '#0D3319',
+            },
+            paper: '#F8FAF8',
+          },
+          boxShadow: {
+            card: '0 1px 2px rgba(15,23,42,0.04), 0 12px 30px -12px rgba(15,23,42,0.12)',
+            ring: '0 0 0 1px rgba(15,23,42,0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Hero subtle grid background */
+    .hero-grid {
+      background-image:
+        linear-gradient(rgba(45,122,58,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45,122,58,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    /* Radial glow behind hero visual */
+    .brand-glow {
+      background: radial-gradient(60% 60% at 50% 40%,
+        rgba(45,122,58,0.18) 0%,
+        rgba(45,122,58,0.07) 45%,
+        rgba(45,122,58,0.00) 75%);
+    }
+
+    /* Section label (eyebrow) */
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #206030;
+      font-weight: 600;
+    }
+
+    /* Button tactile feedback */
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-ghost:active   { transform: translateY(1px); }
+
+    /* Staggered reveal on load */
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      animation: riseIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .reveal-1 { animation-delay: 0.05s; }
+    .reveal-2 { animation-delay: 0.15s; }
+    .reveal-3 { animation-delay: 0.25s; }
+    .reveal-4 { animation-delay: 0.35s; }
+
+    /* Subtle pulse for availability dot */
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1);   opacity: 1; }
+      50%      { transform: scale(1.4); opacity: 0.4; }
+    }
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: currentColor;
+      animation: softPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Image zoom subtle on hover for cards */
+    .img-zoom { transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .group:hover .img-zoom { transform: scale(1.04); }
+
+    /* Smoother transitions */
+    a, button { transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* Gradient overlays for photo readability */
+    .overlay-bottom {
+      background: linear-gradient(to top,
+        rgba(11,18,32,0.85) 0%,
+        rgba(11,18,32,0.35) 40%,
+        rgba(11,18,32,0) 70%);
+    }
+    .overlay-soft {
+      background: linear-gradient(to top,
+        rgba(11,18,32,0.55) 0%,
+        rgba(11,18,32,0.1) 50%,
+        rgba(11,18,32,0) 100%);
+    }
+  </style>
+</head>
+
+<body class="bg-paper text-ink-900 antialiased">
+
+  <!-- ======================= TOP BAR ======================= -->
+  <header class="sticky top-0 z-40 bg-paper/80 backdrop-blur-md border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+      <!-- Logo mark + business name -->
+      <a href="#top" class="flex items-center gap-3">
+        <span class="relative inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white shadow-card">
+          <!-- Broom / cleaning icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 6.5L16 2l1 1.5-7 3.5"/>
+            <path d="M7.5 8L2 21h14l-5.5-10.5"/>
+            <path d="M2 21h14"/>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <div class="font-semibold text-ink-900 tracking-tight">Nett'Clean G.S</div>
+          <div class="text-[11px] text-ink-400 tracking-wider uppercase">Expert nettoyage · Lièvin</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-ink-500">
+        <a href="#services"   class="hover:text-ink-900">Services</a>
+        <a href="#galerie"    class="hover:text-ink-900">En images</a>
+        <a href="#zone"       class="hover:text-ink-900">Zone d'intervention</a>
+        <a href="#horaires"   class="hover:text-ink-900">Horaires</a>
+        <a href="#contact"    class="hover:text-ink-900">Contact</a>
+      </nav>
+
+      <a href="tel:+33658176635" class="btn-primary inline-flex items-center gap-2 rounded-full bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 text-sm font-medium shadow-card">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.37 1.86.72 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.33a2 2 0 0 1 2.11-.45c.88.35 1.8.59 2.74.72A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span class="hidden sm:inline">06 58 17 66 35</span>
+        <span class="sm:hidden">Appeler</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ======================= HERO ======================= -->
+  <section id="top" class="relative overflow-hidden">
+    <div class="absolute inset-0 hero-grid pointer-events-none opacity-70"></div>
+    <div class="absolute -top-40 -right-40 w-[640px] h-[640px] brand-glow pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 md:px-8 pt-14 md:pt-20 pb-16 md:pb-24">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+        <!-- Left: Content -->
+        <div class="lg:col-span-6">
+          <div class="reveal reveal-1 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-xs text-ink-500">
+            <span class="relative inline-flex h-2 w-2 text-brand-500 pulse-dot">
+              <span class="inline-flex h-2 w-2 rounded-full bg-brand-500"></span>
+            </span>
+            Entreprise locale — Particuliers &amp; Professionnels
+          </div>
+
+          <h1 class="reveal reveal-2 mt-5 text-4xl md:text-6xl font-semibold tracking-tight leading-[1.05] text-ink-900">
+            Votre expert en
+            <span class="block text-brand-600">nettoyage à Lièvin.</span>
+          </h1>
+
+          <p class="reveal reveal-3 mt-6 text-lg text-ink-500 max-w-[60ch] leading-relaxed">
+            Entreprise locale spécialisée dans le nettoyage pour particuliers et professionnels.
+            Nous garantissons des prestations de qualité avec du matériel professionnel.
+          </p>
+
+          <div class="reveal reveal-4 mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+            <a href="tel:+33658176635" class="btn-primary inline-flex items-center gap-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white px-6 py-3.5 font-medium shadow-card">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.37 1.86.72 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.33a2 2 0 0 1 2.11-.45c.88.35 1.8.59 2.74.72A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Appeler 06 58 17 66 35
+            </a>
+            <a href="#services" class="btn-ghost inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white hover:border-ink-700 px-5 py-3.5 text-ink-700 font-medium">
+              Voir les services
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="reveal reveal-4 mt-10 grid grid-cols-3 max-w-md gap-6">
+            <div>
+              <div class="text-2xl font-semibold text-ink-900">Pro</div>
+              <div class="text-xs text-ink-400 mt-1">Matériel professionnel</div>
+            </div>
+            <div>
+              <div class="text-2xl font-semibold text-ink-900">Devis</div>
+              <div class="text-xs text-ink-400 mt-1">Gratuit et sans engagement</div>
+            </div>
+            <div>
+              <div class="text-2xl font-semibold text-ink-900">Local</div>
+              <div class="text-xs text-ink-400 mt-1">Basé à Lièvin</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Visual composition (main + small accent) -->
+        <div class="lg:col-span-6">
+          <div class="reveal reveal-3 relative">
+            <!-- Main photo: cleaning at work -->
+            <div class="relative rounded-3xl overflow-hidden border border-slate-200 shadow-card bg-white">
+              <img
+                src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=80"
+                alt="Professionnel du nettoyage au travail"
+                class="w-full h-[420px] md:h-[540px] object-cover img-zoom"
+                onerror="this.onerror=null;this.src='https://images.pexels.com/photos/4099471/pexels-photo-4099471.jpeg?auto=compress&cs=tinysrgb&w=1200';"
+              />
+              <div class="absolute inset-0 overlay-soft pointer-events-none"></div>
+
+              <!-- Floating badge on image -->
+              <div class="absolute left-5 bottom-5 right-5 md:right-auto md:max-w-[290px] rounded-2xl bg-white/95 backdrop-blur border border-slate-200 p-4 shadow-card">
+                <div class="flex items-start gap-3">
+                  <div class="mt-0.5 flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-sm font-semibold text-ink-900">Travail soigné &amp; efficace</div>
+                    <div class="text-xs text-ink-500 leading-relaxed mt-0.5">
+                      Produits et machines professionnels, résultat garanti.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Secondary photo (cleaning tools) -->
+            <div class="hidden md:block absolute -bottom-10 -left-10 w-48 h-56 rounded-2xl overflow-hidden border-4 border-paper shadow-card">
+              <img
+                src="https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=600&q=80"
+                alt="Matériel de nettoyage professionnel"
+                class="w-full h-full object-cover"
+                onerror="this.onerror=null;this.src='https://images.pexels.com/photos/4239104/pexels-photo-4239104.jpeg?auto=compress&cs=tinysrgb&w=600';"
+              />
+            </div>
+
+            <!-- Decorative corner tag -->
+            <div class="absolute -top-3 -right-3 rounded-xl bg-brand-600 text-white text-[11px] font-medium tracking-wider uppercase px-3 py-1.5 shadow-card">
+              Lièvin · 62800
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SERVICES ======================= -->
+  <section id="services" class="relative py-20 md:py-28 border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-end mb-12 md:mb-16">
+        <div class="lg:col-span-7">
+          <div class="eyebrow">Nos services</div>
+          <h2 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-ink-900 leading-[1.1]">
+            Des prestations complètes,<br class="hidden md:block" />
+            pour tous vos besoins.
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-ink-500 leading-relaxed max-w-[50ch]">
+            Du ménage à domicile à l'entretien de locaux professionnels, Nett'Clean G.S intervient avec du matériel professionnel et un savoir-faire reconnu.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tab labels -->
+      <div class="flex gap-4 mb-8">
+        <div class="flex items-center gap-2 rounded-full bg-brand-50 border border-brand-200 px-4 py-1.5 text-sm font-medium text-brand-700">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          Pour les particuliers
+        </div>
+        <div class="flex items-center gap-2 rounded-full bg-ink-900 px-4 py-1.5 text-sm font-medium text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          Pour les professionnels
+        </div>
+      </div>
+
+      <!-- Services grid -->
+      <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+
+        <!-- Service 1 : Ménage à domicile -->
+        <article class="group relative rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-card hover:border-brand-500/40 transition">
+          <div class="relative h-56 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80"
+              alt="Ménage à domicile"
+              class="w-full h-full object-cover img-zoom"
+              onerror="this.onerror=null;this.src='https://images.pexels.com/photos/4099471/pexels-photo-4099471.jpeg?auto=compress&cs=tinysrgb&w=900';"
+            />
+            <div class="absolute inset-0 overlay-bottom"></div>
+            <div class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-brand-50/95 backdrop-blur px-3 py-1 text-[11px] font-medium tracking-wider uppercase text-brand-700">
+              Particuliers
+            </div>
+          </div>
+          <div class="p-7 md:p-8">
+            <div class="flex items-start gap-4">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                  <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-ink-900 tracking-tight">Ménage à domicile</h3>
+                <p class="mt-2 text-ink-500 leading-relaxed">
+                  Entretien courant, ponctuel ou régulier de votre domicile. Nettoyage complet, sols, vitres, sanitaires — un intérieur impeccable.
+                </p>
+                <ul class="mt-3 space-y-1 text-sm text-ink-500">
+                  <li class="flex items-center gap-2"><span class="text-brand-500">✓</span> Entretien courant, ponctuel ou régulier</li>
+                  <li class="flex items-center gap-2"><span class="text-brand-500">✓</span> Nettoyage de cours, garages et dépendances</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Service 2 : Locaux professionnels -->
+        <article class="group relative rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-card hover:border-brand-500/40 transition md:translate-y-8">
+          <div class="relative h-56 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=900&q=80"
+              alt="Nettoyage de locaux professionnels"
+              class="w-full h-full object-cover img-zoom"
+              onerror="this.onerror=null;this.src='https://images.pexels.com/photos/4239104/pexels-photo-4239104.jpeg?auto=compress&cs=tinysrgb&w=900';"
+            />
+            <div class="absolute inset-0 overlay-bottom"></div>
+            <div class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-ink-900/90 backdrop-blur px-3 py-1 text-[11px] font-medium tracking-wider uppercase text-white">
+              Professionnels
+            </div>
+          </div>
+          <div class="p-7 md:p-8">
+            <div class="flex items-start gap-4">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                  <line x1="8" y1="21" x2="16" y2="21"/>
+                  <line x1="12" y1="17" x2="12" y2="21"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-ink-900 tracking-tight">Locaux commerciaux &amp; bureaux</h3>
+                <p class="mt-2 text-ink-500 leading-relaxed">
+                  Entretien de locaux commerciaux, administratifs et industriels. Un environnement de travail propre et professionnel.
+                </p>
+                <ul class="mt-3 space-y-1 text-sm text-ink-500">
+                  <li class="flex items-center gap-2"><span class="text-brand-500">✓</span> Bureaux, ateliers, garages &amp; bungalows de chantier</li>
+                  <li class="flex items-center gap-2"><span class="text-brand-500">✓</span> Cabinets médicaux, restaurants, brasseries &amp; cafés</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Service 3 : Nettoyage industriel -->
+        <article class="group relative rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-card hover:border-brand-500/40 transition">
+          <div class="relative h-56 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=900&q=80"
+              alt="Nettoyage industriel et entretien de chantier"
+              class="w-full h-full object-cover img-zoom"
+              onerror="this.onerror=null;this.src='https://images.pexels.com/photos/8474468/pexels-photo-8474468.jpeg?auto=compress&cs=tinysrgb&w=900';"
+            />
+            <div class="absolute inset-0 overlay-bottom"></div>
+            <div class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-ink-900/90 backdrop-blur px-3 py-1 text-[11px] font-medium tracking-wider uppercase text-white">
+              Professionnels
+            </div>
+          </div>
+          <div class="p-7 md:p-8">
+            <div class="flex items-start gap-4">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 20h20M4 20V10l8-8 8 8v10"/>
+                  <path d="M10 20v-5h4v5"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-ink-900 tracking-tight">Nettoyage industriel</h3>
+                <p class="mt-2 text-ink-500 leading-relaxed">
+                  Ateliers, entrepôts, bungalows de chantier. Machines haute pression, aspiration industrielle — résultat garanti même sur les surfaces difficiles.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Service 4 : Espaces extérieurs -->
+        <article class="group relative rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-card hover:border-brand-500/40 transition md:translate-y-8">
+          <div class="relative h-56 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80"
+              alt="Nettoyage de cours et espaces extérieurs"
+              class="w-full h-full object-cover img-zoom"
+              onerror="this.onerror=null;this.src='https://images.pexels.com/photos/6194884/pexels-photo-6194884.jpeg?auto=compress&cs=tinysrgb&w=900';"
+            />
+            <div class="absolute inset-0 overlay-bottom"></div>
+            <div class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-brand-50/95 backdrop-blur px-3 py-1 text-[11px] font-medium tracking-wider uppercase text-brand-700">
+              Particuliers
+            </div>
+          </div>
+          <div class="p-7 md:p-8">
+            <div class="flex items-start gap-4">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                  <path d="M2 12h20"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-ink-900 tracking-tight">Cours, garages &amp; dépendances</h3>
+                <p class="mt-2 text-ink-500 leading-relaxed">
+                  Nettoyage haute pression de vos espaces extérieurs, terrasses, allées et garages. Un extérieur propre et valorisé.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Engagements banner -->
+      <div class="mt-14 md:mt-20 grid md:grid-cols-2 gap-5">
+        <div class="rounded-2xl border border-brand-200 bg-brand-50 p-6 flex items-start gap-4">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2 4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
+          <div>
+            <div class="font-semibold text-brand-900">Produits &amp; machines professionnels</div>
+            <div class="text-sm text-brand-700 mt-1">Nous utilisons exclusivement du matériel et des produits de qualité professionnelle pour des résultats durables.</div>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 flex items-start gap-4 shadow-card">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+          </span>
+          <div>
+            <div class="font-semibold text-ink-900">Travail soigné &amp; efficace</div>
+            <div class="text-sm text-ink-500 mt-1">Chaque intervention est réalisée avec soin et rigueur. Satisfaction client garantie à chaque prestation.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline CTA bar -->
+      <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 shadow-card">
+        <div class="flex items-center gap-4">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-600 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.37 1.86.72 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.33a2 2 0 0 1 2.11-.45c.88.35 1.8.59 2.74.72A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </span>
+          <div>
+            <div class="font-semibold text-ink-900">Un devis rapide et gratuit ?</div>
+            <div class="text-sm text-ink-500">Contactez-nous par téléphone ou par email — réponse rapide assurée.</div>
+          </div>
+        </div>
+        <a href="tel:+33658176635" class="btn-primary inline-flex items-center justify-center gap-2 rounded-full bg-ink-900 hover:bg-ink-700 text-white px-5 py-3 text-sm font-medium">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.37 1.86.72 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.33a2 2 0 0 1 2.11-.45c.88.35 1.8.59 2.74.72A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          06 58 17 66 35
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= GALERIE "EN IMAGES" ======================= -->
+  <section id="galerie" class="relative py-20 md:py-28 border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-end mb-10">
+        <div class="lg:col-span-7">
+          <div class="eyebrow">Le métier en images</div>
+          <h2 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-ink-900 leading-[1.1]">
+            Un savoir-faire que l'on voit.
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-ink-500 leading-relaxed max-w-[50ch]">
+            Aperçu de nos interventions&nbsp;: du ménage quotidien à l'entretien de locaux professionnels, chaque prestation est réalisée avec le même niveau d'exigence.
+          </p>
+        </div>
+      </div>
+
+      <!-- Asymmetric photo collage -->
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-5">
+
+        <!-- Big photo -->
+        <div class="md:col-span-4 md:row-span-2 relative rounded-3xl overflow-hidden group h-[320px] md:h-auto min-h-[420px] shadow-card">
+          <img
+            src="https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=1400&q=80"
+            alt="Équipe Nett'Clean G.S en action"
+            class="absolute inset-0 w-full h-full object-cover img-zoom"
+            onerror="this.onerror=null;this.src='https://images.pexels.com/photos/4239104/pexels-photo-4239104.jpeg?auto=compress&cs=tinysrgb&w=1400';"
+          />
+          <div class="absolute inset-0 overlay-bottom"></div>
+          <div class="absolute left-6 bottom-6 right-6 text-white">
+            <div class="text-[11px] tracking-widest uppercase opacity-80">Sur le terrain</div>
+            <div class="mt-1 text-2xl md:text-3xl font-semibold tracking-tight">Chaque intervention, avec soin.</div>
+          </div>
+        </div>
+
+        <!-- Small photo 1 -->
+        <div class="md:col-span-2 relative rounded-3xl overflow-hidden group h-60 shadow-card">
+          <img
+            src="https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=800&q=80"
+            alt="Nettoyage à la vapeur professionnel"
+            class="absolute inset-0 w-full h-full object-cover img-zoom"
+            onerror="this.onerror=null;this.src='https://images.pexels.com/photos/3768914/pexels-photo-3768914.jpeg?auto=compress&cs=tinysrgb&w=800';"
+          />
+          <div class="absolute inset-0 overlay-bottom"></div>
+          <div class="absolute left-5 bottom-5 text-white text-sm font-medium">Nettoyage vapeur</div>
+        </div>
+
+        <!-- Small photo 2 -->
+        <div class="md:col-span-2 relative rounded-3xl overflow-hidden group h-60 shadow-card">
+          <img
+            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80"
+            alt="Ménage domicile entretien régulier"
+            class="absolute inset-0 w-full h-full object-cover img-zoom"
+            onerror="this.onerror=null;this.src='https://images.pexels.com/photos/4099471/pexels-photo-4099471.jpeg?auto=compress&cs=tinysrgb&w=800';"
+          />
+          <div class="absolute inset-0 overlay-bottom"></div>
+          <div class="absolute left-5 bottom-5 text-white text-sm font-medium">Entretien domicile</div>
+        </div>
+
+        <!-- Small photo 3 -->
+        <div class="md:col-span-3 relative rounded-3xl overflow-hidden group h-60 shadow-card">
+          <img
+            src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=80"
+            alt="Nettoyage de locaux professionnels"
+            class="absolute inset-0 w-full h-full object-cover img-zoom"
+            onerror="this.onerror=null;this.src='https://images.pexels.com/photos/8474468/pexels-photo-8474468.jpeg?auto=compress&cs=tinysrgb&w=1000';"
+          />
+          <div class="absolute inset-0 overlay-bottom"></div>
+          <div class="absolute left-5 bottom-5 text-white text-sm font-medium">Locaux professionnels</div>
+        </div>
+
+        <!-- Small photo 4 -->
+        <div class="md:col-span-3 relative rounded-3xl overflow-hidden group h-60 shadow-card">
+          <img
+            src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1000&q=80"
+            alt="Nettoyage haute pression extérieur"
+            class="absolute inset-0 w-full h-full object-cover img-zoom"
+            onerror="this.onerror=null;this.src='https://images.pexels.com/photos/6194884/pexels-photo-6194884.jpeg?auto=compress&cs=tinysrgb&w=1000';"
+          />
+          <div class="absolute inset-0 overlay-bottom"></div>
+          <div class="absolute left-5 bottom-5 text-white text-sm font-medium">Haute pression extérieur</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= ZONE D'INTERVENTION ======================= -->
+  <section id="zone" class="relative py-20 md:py-28 bg-ink-900 text-white overflow-hidden">
+    <!-- Background image with overlay -->
+    <div class="absolute inset-0 opacity-[0.12] pointer-events-none">
+      <img
+        src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1600&q=80"
+        alt=""
+        class="w-full h-full object-cover"
+        onerror="this.onerror=null;this.src='';"
+      />
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-5 md:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+
+        <div class="lg:col-span-5">
+          <div class="eyebrow !text-brand-200/80">Zone d'intervention</div>
+          <h2 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight leading-[1.1]">
+            Une entreprise locale,<br />
+            proche de chez vous.
+          </h2>
+          <p class="mt-5 text-slate-300 leading-relaxed max-w-[50ch]">
+            Basé à Lièvin, Nett'Clean G.S intervient rapidement dans toute la zone. Un déplacement court, un tarif juste, un service de proximité.
+          </p>
+
+          <!-- Addr card -->
+          <div class="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur">
+            <div class="flex items-start gap-4">
+              <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-500/20 text-brand-100">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 7-8 12-8 12s-8-5-8-12a8 8 0 1 1 16 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </span>
+              <div>
+                <div class="text-xs uppercase tracking-wider text-slate-400">Adresse</div>
+                <div class="mt-1 font-medium">3 rue Jean Moulin</div>
+                <div class="text-slate-300">62800 Lièvin</div>
+              </div>
+            </div>
+          </div>
+
+          <a href="tel:+33658176635" class="btn-primary mt-8 inline-flex items-center gap-3 rounded-full bg-white text-ink-900 hover:bg-brand-50 px-6 py-3.5 font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.37 1.86.72 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.33a2 2 0 0 1 2.11-.45c.88.35 1.8.59 2.74.72A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Demander un devis
+          </a>
+        </div>
+
+        <!-- Right: cities + map -->
+        <div class="lg:col-span-7">
+          <div class="rounded-3xl border border-white/10 bg-white/[0.03] p-7 md:p-9 backdrop-blur">
+            <div class="flex items-center justify-between">
+              <div class="text-sm font-medium text-slate-200">Communes desservies</div>
+              <div class="text-xs text-slate-400">Zone Lens – Lièvin – Arras</div>
+            </div>
+            <div id="service-areas" class="mt-5 flex flex-wrap gap-2 text-sm">
+              Lièvin, Lens, Hénin-Beaumont, Carvin, Arras, Béthune, Bruay-la-Buissière, Liévin, Noeux-les-Mines, Douai, Billy-Montigny, Harnes
+            </div>
+          </div>
+
+          <div class="mt-5 rounded-3xl overflow-hidden border border-white/10 aspect-[16/10] bg-white/5">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2546.399!2d2.7764!3d50.4226!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47dd3e3c5a123def%3A0x1!2s3+rue+Jean+Moulin%2C+62800+Li%C3%A9vin!5e0!3m2!1sfr!2sfr!4v1713000000000"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Zone d'intervention Nett'Clean G.S">
+            </iframe>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= HORAIRES + CONTACT ======================= -->
+  <section id="horaires" class="relative py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14">
+
+        <!-- Horaires -->
+        <div class="lg:col-span-6">
+          <div class="eyebrow">Horaires</div>
+          <h2 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight leading-[1.1] text-ink-900">
+            Nos horaires d'ouverture.
+          </h2>
+          <p class="mt-4 text-ink-500 leading-relaxed max-w-[50ch]">
+            Nett'Clean G.S est disponible du lundi au vendredi. Pour toute demande de devis ou de renseignement, n'hésitez pas à nous contacter.
+          </p>
+
+          <!-- Hours list -->
+          <div class="mt-8 rounded-2xl border border-slate-200 bg-white shadow-card overflow-hidden">
+            <dl class="divide-y divide-slate-200">
+              <div class="flex items-center justify-between px-5 py-4">
+                <dt class="text-ink-700 font-medium">Lundi</dt>
+                <dd class="text-ink-500">08h00 – 18h00</dd>
+              </div>
+              <div class="flex items-center justify-between px-5 py-4">
+                <dt class="text-ink-700 font-medium">Mardi</dt>
+                <dd class="text-ink-500">08h00 – 18h00</dd>
+              </div>
+              <div class="flex items-center justify-between px-5 py-4">
+                <dt class="text-ink-700 font-medium">Mercredi</dt>
+                <dd class="text-ink-500">08h00 – 18h00</dd>
+              </div>
+              <div class="flex items-center justify-between px-5 py-4">
+                <dt class="text-ink-700 font-medium">Jeudi</dt>
+                <dd class="text-ink-500">08h00 – 18h00</dd>
+              </div>
+              <div class="flex items-center justify-between px-5 py-4">
+                <dt class="text-ink-700 font-medium">Vendredi</dt>
+                <dd class="text-ink-900 font-medium">08h00 – 15h00</dd>
+              </div>
+              <div class="flex items-center justify-between px-5 py-4 bg-slate-50">
+                <dt class="text-ink-400 font-medium">Samedi</dt>
+                <dd class="text-ink-400">Fermé</dd>
+              </div>
+              <div class="flex items-center justify-between px-5 py-4 bg-slate-50">
+                <dt class="text-ink-400 font-medium">Dimanche</dt>
+                <dd class="text-ink-400">Fermé</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div id="contact" class="lg:col-span-6">
+          <!-- Photo banner -->
+          <div class="relative rounded-3xl overflow-hidden mb-8 shadow-card">
+            <img
+              src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=80"
+              alt="Contact Nett'Clean G.S"
+              class="w-full h-56 object-cover"
+              onerror="this.onerror=null;this.src='https://images.pexels.com/photos/4099471/pexels-photo-4099471.jpeg?auto=compress&cs=tinysrgb&w=1200';"
+            />
+            <div class="absolute inset-0 overlay-bottom"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white">
+              <div class="text-[11px] tracking-widest uppercase opacity-80">Contact</div>
+              <div class="mt-1 text-2xl md:text-3xl font-semibold tracking-tight">Parlons de votre projet.</div>
+            </div>
+          </div>
+
+          <p class="text-ink-500 leading-relaxed max-w-[50ch]">
+            Un devis, une question sur nos prestations ? Appelez-nous ou envoyez un email — nous vous répondons rapidement.
+          </p>
+
+          <div class="mt-6 space-y-4">
+
+            <a href="tel:+33658176635" class="group flex items-start gap-5 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 hover:border-brand-500/40 shadow-card">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.37 1.86.72 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.33a2 2 0 0 1 2.11-.45c.88.35 1.8.59 2.74.72A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs uppercase tracking-wider text-ink-400">Téléphone</div>
+                <div class="mt-1 text-xl font-semibold text-ink-900 truncate">06 58 17 66 35</div>
+                <div class="text-sm text-ink-500">Appel direct, réponse rapide</div>
+              </div>
+              <svg class="mt-2 text-ink-400 group-hover:text-ink-900 group-hover:translate-x-1 transition" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+
+            <a href="mailto:gsteinle9@gmail.com" class="group flex items-start gap-5 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 hover:border-brand-500/40 shadow-card">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <path d="m3 7 9 6 9-6"/>
+                </svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs uppercase tracking-wider text-ink-400">Email</div>
+                <div class="mt-1 text-xl font-semibold text-ink-900 truncate">gsteinle9@gmail.com</div>
+                <div class="text-sm text-ink-500">Réponse sous 24 h ouvrées</div>
+              </div>
+              <svg class="mt-2 text-ink-400 group-hover:text-ink-900 group-hover:translate-x-1 transition" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+
+            <div class="flex items-start gap-5 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-card">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 7-8 12-8 12s-8-5-8-12a8 8 0 1 1 16 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs uppercase tracking-wider text-ink-400">Adresse</div>
+                <div class="mt-1 text-lg font-semibold text-ink-900">3 rue Jean Moulin</div>
+                <div class="text-sm text-ink-500">62800 Lièvin</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="border-t border-slate-200 bg-paper">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-12 md:py-16">
+      <div class="grid md:grid-cols-3 gap-10 items-start">
+
+        <div>
+          <div class="flex items-center gap-3">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 6.5L16 2l1 1.5-7 3.5"/>
+                <path d="M7.5 8L2 21h14l-5.5-10.5"/>
+                <path d="M2 21h14"/>
+              </svg>
+            </span>
+            <div class="font-semibold tracking-tight text-ink-900">Nett'Clean G.S</div>
+          </div>
+          <p class="mt-4 text-sm text-ink-500 leading-relaxed max-w-[38ch]">
+            Expert en nettoyage à Lièvin. Prestations pour particuliers et professionnels avec du matériel professionnel.
+          </p>
+          <p class="mt-3 text-xs text-ink-400">
+            SIREN : 982 369 035 00018<br />
+            RM62 / RCS Arras
+          </p>
+        </div>
+
+        <div class="text-sm">
+          <div class="text-xs uppercase tracking-wider text-ink-400">Contact</div>
+          <ul class="mt-3 space-y-2 text-ink-700">
+            <li><a class="hover:text-brand-600" href="tel:+33658176635">06 58 17 66 35</a></li>
+            <li><a class="hover:text-brand-600" href="mailto:gsteinle9@gmail.com">gsteinle9@gmail.com</a></li>
+            <li class="text-ink-500">3 rue Jean Moulin, 62800 Lièvin</li>
+          </ul>
+        </div>
+
+        <div class="text-sm">
+          <div class="text-xs uppercase tracking-wider text-ink-400">Navigation</div>
+          <ul class="mt-3 space-y-2 text-ink-700">
+            <li><a class="hover:text-brand-600" href="#services">Services</a></li>
+            <li><a class="hover:text-brand-600" href="#galerie">En images</a></li>
+            <li><a class="hover:text-brand-600" href="#zone">Zone d'intervention</a></li>
+            <li><a class="hover:text-brand-600" href="#horaires">Horaires</a></li>
+            <li><a class="hover:text-brand-600" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs text-ink-400">
+        <div>© <span id="year"></span> Nett'Clean G.S — Tous droits réservés.</div>
+        <div>Site réalisé sur-mesure pour les artisans.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tiny JS: year + service-areas pill rendering -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    (function renderServiceAreas() {
+      var el = document.getElementById('service-areas');
+      if (!el) return;
+      var raw = el.textContent.trim();
+      if (!raw) return;
+      var cities = raw.split(/[,;|]/).map(function (c) { return c.trim(); }).filter(Boolean);
+      if (!cities.length) return;
+      el.innerHTML = cities.map(function (city) {
+        return '<span class="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-slate-200">'
+          + city.replace(/</g, '&lt;')
+          + '</span>';
+      }).join('');
+    })();
+  </script>
+
+</body>
+</html>
